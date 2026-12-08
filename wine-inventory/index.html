@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wine Fridge Inventory — Excel download</title>
+  <style>
+    :root {
+      --bg: #17130f;
+      --panel: #231c16;
+      --ink: #f4ebe2;
+      --muted: #b9a896;
+      --line: #3d3228;
+      --accent: #c9a36a;
+      --ok: #8fb3a8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at top, #2b2219 0%, var(--bg) 58%),
+        repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.012) 4px);
+      padding: 40px 18px 64px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+    .lead {
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 52ch;
+      margin: 0 0 28px;
+    }
+    .cards {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    @media (min-width: 720px) {
+      .cards { grid-template-columns: 1.2fr 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+    .card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.98rem;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--accent);
+      color: #1a130d;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 16px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      margin-left: 8px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+    }
+    .stat b {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--accent);
+    }
+    .stat span { color: var(--muted); font-size: 0.9rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    th {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: 0; }
+    .qty { color: var(--accent); font-weight: 700; text-align: right; }
+    .section { margin-top: 28px; }
+    .section h2 {
+      margin: 0 0 6px;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .tag {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      padding: 3px 7px;
+      color: var(--ok);
+    }
+    .hint {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 10px;
+    }
+    @media (max-width: 700px) {
+      .stats { grid-template-columns: 1fr; }
+      .btn.secondary { display: inline-block; margin: 8px 0 0; }
+      th:nth-child(3), td:nth-child(3) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Wine fridge inventory</h1>
+    <p class="lead">
+      Excel table sorted for two refrigerators, with producers.
+      Download the file below, then open it in Excel, Google Sheets, or Numbers.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><b>21</b><span>White fridge bottles</span></div>
+      <div class="stat"><b>9</b><span>Red fridge bottles</span></div>
+      <div class="stat"><b>30</b><span>Total bottles</span></div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h2>Download Excel (recommended)</h2>
+        <p>
+          Best compatibility — opens in Microsoft Excel, Google Sheets, and Apple Numbers.
+          Sheets: Summary, All wines, White fridge, Red fridge.
+        </p>
+        <a class="btn" href="./Wine_Fridge_Inventory.xlsx" download="Wine_Fridge_Inventory.xlsx">
+          Download .xlsx
+        </a>
+        <a class="btn secondary" href="./all_wines.csv" download="all_wines.csv">CSV backup</a>
+      </div>
+      <div class="card">
+        <h2>Excel with bottle photos</h2>
+        <p>
+          Same tables plus illustrative bottle photos.
+          If this file does not open, use the recommended Excel file instead.
+        </p>
+        <a class="btn secondary" href="./Wine_Fridge_Inventory_with_photos.xlsx" download="Wine_Fridge_Inventory_with_photos.xlsx">
+          Download with photos
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>White refrigerator <span class="tag">21 bottles</span></h2>
+      <p class="hint">Still whites · Sauternes · Champagne &amp; rosés</p>
+      <table>
+        <thead>
+          <tr><th>Wine</th><th>Producer</th><th>Style</th><th>Qty</th></tr>
+        </thead>
+        <tbody id="white-body"></tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Red refrigerator <span class="tag">9 bottles</span></h2>
+      <p class="hint">All dry reds</p>
+      <table>
+        <thead>
+          <tr><th>Wine</th><th>Producer</th><th>Style</th><th>Qty</th></tr>
+        </thead>
+        <tbody id="red-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const white = [
+      ["Мерсо Ле Клу", "Bouchard Père & Fils / Vignoble des Cabottes", "White dry · aged", 3],
+      ["Гави дей Гави", "La Scolca", "White dry", 1],
+      ["Коллио Пино Гриджо Монгрис", "Marco Felluga", "White dry", 2],
+      ["Шато Оливье Гран Крю Классе", "Château Olivier", "White dry · aged", 2],
+      ["Сансэр Блан ле Перье", "Domaine Thomas & Fils", "White dry · aged", 2],
+      ["Рислинг (Эльзас)", "Not named on list", "White dry", 1],
+      ["Шабли Премье Крю Монмен", "Not named on list", "White dry", 1],
+      ["Совиньон Блан Винкль", "Cantina Terlano", "White dry", 1],
+      ["Гаронель СОТЕРН", "Lucien Lurton / La Passion des Terroirs", "White sweet · Sauternes", 1],
+      ["Поль Бара Гран Розе", "Champagne Paul Bara", "Sparkling rosé · brut", 2],
+      ["Джипер Гранд Ассамбляж", "Champagne Jeeper", "Sparkling white · brut", 1],
+      ["Юбер Фавье Брют Традисьон", "Champagne Hubert Favier", "Sparkling white · aged brut", 1],
+      ["Винтаж (игристое)", "Not named on list", "Sparkling white · aged brut", 1],
+      ["Джипер Гранд Розе", "Champagne Jeeper", "Sparkling rosé · brut", 1],
+      ["Пене-Шардоне Лез Шам Сен-Мартен", "Champagne Penet-Chardonnet", "Sparkling white · extra brut", 1],
+    ];
+    const red = [
+      ["Кло Анри Ваймонга Пино Нуар", "Clos Henri", "Red dry · aged", 2],
+      ["Сан Мартино Болгери Супериоре", "Azienda Agricola Cipriana", "Red dry · superiore", 1],
+      ["Бароло Маргериа Адзелия", "Azelia", "Red dry · aged", 1],
+      ["Ле Вольте дель Орнеллайя", "Ornellaia", "Red dry · aged", 1],
+      ["Шато ля Лагюн", "Château La Lagune", "Red dry · aged", 1],
+      ["Барбера д’Альба Тревие", "Vietti", "Red dry · aged", 1],
+      ["Шато Макен", "Château Macquin", "Red dry · aged", 1],
+      ["Бароло", "Not named on list", "Red dry", 1],
+    ];
+
+    function fill(id, rows) {
+      document.getElementById(id).innerHTML = rows.map(([wine, producer, style, qty]) => `
+        <tr>
+          <td>${wine}</td>
+          <td>${producer}</td>
+          <td>${style}</td>
+          <td class="qty">${qty}</td>
+        </tr>
+      `).join("");
+    }
+    fill("white-body", white);
+    fill("red-body", red);
+  </script>
+</body>
+</html>
